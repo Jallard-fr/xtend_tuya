@@ -1,0 +1,298 @@
+# ══════════════════════════════════════════════════════════════════
+#  Iron Man JARVIS — Thème Home Assistant complet
+#
+#  INSTALLATION :
+#  1. Dans configuration.yaml, ajouter (si pas déjà fait) :
+#       frontend:
+#         themes: !include_dir_merge_named themes
+#
+#  2. Créer le dossier /config/themes/ si inexistant
+#
+#  3. Copier CE fichier dans /config/themes/ironman_jarvis.yaml
+#
+#  4. Redémarrer Home Assistant (ou recharger les thèmes via :
+#       Outils de développement → Services → frontend.reload_themes)
+#
+#  5. Appliquer le thème :
+#     a) Pour un utilisateur : Profil → Thème → "Iron Man JARVIS"
+#     b) Pour un dashboard  : ⋮ → Modifier → Thème → "Iron Man JARVIS"
+# ══════════════════════════════════════════════════════════════════
+
+Iron Man JARVIS:
+
+  # ╔══════════════════════════════════════════════════════════╗
+  # ║  PALETTE DE COULEURS                                     ║
+  # ╚══════════════════════════════════════════════════════════╝
+
+  # — Couleurs primaires
+  primary-color:       "#00d4ff"   # cyan JARVIS
+  accent-color:        "#0066ff"   # bleu secondaire
+  light-primary-color: "#33ddff"   # cyan clair
+  dark-primary-color:  "#0088bb"   # cyan foncé
+
+  # — États (succès / avertissement / erreur)
+  success-color:     "#00ff88"
+  warning-color:     "#ffaa00"
+  error-color:       "#ff3344"
+  info-color:        "#00d4ff"
+
+  # ╔══════════════════════════════════════════════════════════╗
+  # ║  FONDS DE PAGE                                           ║
+  # ╚══════════════════════════════════════════════════════════╝
+
+  primary-background-color:   "#03060c"
+  secondary-background-color: "#050d18"
+  clear-background-color:     "#03060c"
+
+  # Fond Lovelace — dégradé subtil avec lueur en haut
+  lovelace-background: >-
+    radial-gradient(ellipse 160% 60% at 50% 0%,
+      #070f1f 0%, #020508 100%)
+
+  # ╔══════════════════════════════════════════════════════════╗
+  # ║  CARTES (ha-card)                                        ║
+  # ╚══════════════════════════════════════════════════════════╝
+
+  ha-card-background:    "#060f1c"
+  ha-card-border-color:  "rgba(0, 212, 255, 0.15)"
+  ha-card-border-radius: "10px"
+  ha-card-border-width:  "1px"
+  ha-card-box-shadow: >-
+    0 0 24px rgba(0, 212, 255, 0.05),
+    0 4px 16px rgba(0, 0, 0, 0.65)
+  ha-card-header-color:     "#00d4ff"
+  ha-card-header-font-size: "16px"
+
+  # ╔══════════════════════════════════════════════════════════╗
+  # ║  TEXTE                                                   ║
+  # ╚══════════════════════════════════════════════════════════╝
+
+  primary-text-color:    "#a0d8ef"
+  secondary-text-color:  "#4a7890"
+  text-primary-color:    "#03060c"   # texte sur fond accent
+  disabled-text-color:   "#1e3040"
+  label-badge-text-color: "#00d4ff"
+
+  # ╔══════════════════════════════════════════════════════════╗
+  # ║  EN-TÊTE / TOOLBAR                                       ║
+  # ╚══════════════════════════════════════════════════════════╝
+
+  app-header-background-color:      "#020408"
+  app-header-text-color:            "#00d4ff"
+  app-header-selection-bar-color:   "#00d4ff"
+  app-header-edit-background-color: "#040a14"
+  app-header-edit-text-color:       "#00d4ff"
+
+  # ╔══════════════════════════════════════════════════════════╗
+  # ║  BARRE LATÉRALE (sidebar)                                ║
+  # ╚══════════════════════════════════════════════════════════╝
+
+  sidebar-background-color:       "#020408"
+  sidebar-text-color:             "#3a6070"
+  sidebar-icon-color:             "#2e5060"
+  sidebar-selected-text-color:    "#00d4ff"
+  sidebar-selected-icon-color:    "#00d4ff"
+  sidebar-hover-icon-color:       "#55ddff"
+
+  # ╔══════════════════════════════════════════════════════════╗
+  # ║  SÉPARATEURS / TABLEAUX                                  ║
+  # ╚══════════════════════════════════════════════════════════╝
+
+  divider-color:                        "rgba(0, 212, 255, 0.08)"
+  table-row-background-color:           "#050d18"
+  table-row-alternative-background-color: "#040a12"
+
+  # ╔══════════════════════════════════════════════════════════╗
+  # ║  ICÔNES / ÉTATS                                          ║
+  # ╚══════════════════════════════════════════════════════════╝
+
+  state-icon-color:            "#2e5060"
+  state-icon-active-color:     "#00d4ff"
+  state-unavailable-color:     "#1e3040"
+  state-icon-unavailable-color: "#1e3040"
+
+  # Tile card
+  ha-tile-icon-color:         "#4a7890"
+  ha-tile-image-size:         "40%"
+
+  # ╔══════════════════════════════════════════════════════════╗
+  # ║  INPUTS / FORMULAIRES                                    ║
+  # ╚══════════════════════════════════════════════════════════╝
+
+  input-fill-color:                    "rgba(0, 212, 255, 0.04)"
+  input-ink-color:                     "#00d4ff"
+  input-label-ink-color:               "#4a7890"
+  input-idle-line-color:               "rgba(0, 212, 255, 0.2)"
+  input-hover-line-color:              "rgba(0, 212, 255, 0.5)"
+  input-focused-line-color:            "#00d4ff"
+  input-outlined-idle-border-color:    "rgba(0, 212, 255, 0.2)"
+  input-outlined-hover-border-color:   "rgba(0, 212, 255, 0.45)"
+  input-outlined-focused-border-color: "#00d4ff"
+  input-background:                    "rgba(0, 212, 255, 0.03)"
+
+  # ╔══════════════════════════════════════════════════════════╗
+  # ║  INTERRUPTEURS (switch / toggle)                         ║
+  # ╚══════════════════════════════════════════════════════════╝
+
+  switch-checked-color:        "#00d4ff"
+  switch-checked-button-color: "#00d4ff"
+  switch-checked-track-color:  "rgba(0, 212, 255, 0.35)"
+  switch-unchecked-color:        "#1e3040"
+  switch-unchecked-button-color: "#2e4a5a"
+  switch-unchecked-track-color:  "rgba(0, 212, 255, 0.08)"
+
+  paper-toggle-button-checked-button-color: "#00d4ff"
+  paper-toggle-button-checked-bar-color:    "rgba(0, 212, 255, 0.4)"
+  paper-toggle-button-unchecked-button-color: "#2e4a5a"
+  paper-toggle-button-unchecked-bar-color:    "rgba(46, 74, 90, 0.5)"
+
+  # ╔══════════════════════════════════════════════════════════╗
+  # ║  SLIDERS                                                 ║
+  # ╚══════════════════════════════════════════════════════════╝
+
+  slider-color:           "#00d4ff"
+  slider-secondary-color: "rgba(0, 212, 255, 0.25)"
+
+  # ╔══════════════════════════════════════════════════════════╗
+  # ║  LISTES / PAPER ELEMENTS                                 ║
+  # ╚══════════════════════════════════════════════════════════╝
+
+  paper-listbox-background-color:  "#050d18"
+  paper-item-icon-color:           "#2e5060"
+  paper-item-icon-active-color:    "#00d4ff"
+
+  # ╔══════════════════════════════════════════════════════════╗
+  # ║  MATERIAL DESIGN COMPONENTS (mdc)                        ║
+  # ╚══════════════════════════════════════════════════════════╝
+
+  mdc-theme-primary:                        "#00d4ff"
+  mdc-theme-on-primary:                     "#02060c"
+  mdc-theme-secondary:                      "#0066ff"
+  mdc-theme-on-secondary:                   "#ffffff"
+  mdc-theme-surface:                        "#060f1c"
+  mdc-theme-background:                     "#03060c"
+  mdc-theme-on-surface:                     "#a0d8ef"
+  mdc-theme-text-primary-on-background:     "#a0d8ef"
+  mdc-theme-text-secondary-on-background:   "#4a7890"
+  mdc-theme-text-hint-on-background:        "#2e4a5a"
+  mdc-theme-text-disabled-on-background:    "#1e3040"
+  mdc-theme-text-icon-on-background:        "#2e5060"
+  mdc-checkbox-unchecked-color:             "#2e5060"
+  mdc-radio-unchecked-color:                "#2e5060"
+  mdc-select-fill-color:                    "rgba(0, 212, 255, 0.04)"
+  mdc-select-ink-color:                     "#00d4ff"
+  mdc-select-label-ink-color:               "#4a7890"
+  mdc-select-focused-dropdown-icon-color:   "#00d4ff"
+  mdc-select-idle-line-color:               "rgba(0, 212, 255, 0.2)"
+  mdc-select-hover-line-color:              "rgba(0, 212, 255, 0.5)"
+  mdc-select-outlined-idle-border-color:    "rgba(0, 212, 255, 0.2)"
+  mdc-select-outlined-hover-border-color:   "rgba(0, 212, 255, 0.45)"
+  mdc-select-outlined-leading-icon-idle-color:   "#4a7890"
+  mdc-select-outlined-leading-icon-hover-color:  "#00d4ff"
+  mdc-select-outlined-leading-icon-focused-color: "#00d4ff"
+  mdc-ripple-color:            "rgba(0, 212, 255, 0.18)"
+  mdc-ripple-selected-opacity: "0.12"
+
+  # ╔══════════════════════════════════════════════════════════╗
+  # ║  MUSHROOM CARDS — couleurs RGB (sans #)                  ║
+  # ║  Format: "R, G, B"  pour support de l'opacité           ║
+  # ╚══════════════════════════════════════════════════════════╝
+
+  # Palette complète Iron Man / JARVIS
+  mush-rgb-red:          "255, 51, 68"
+  mush-rgb-pink:         "255, 64, 140"
+  mush-rgb-purple:       "170, 64, 255"
+  mush-rgb-deep-purple:  "110, 64, 200"
+  mush-rgb-indigo:       "60, 80, 200"
+  mush-rgb-blue:         "0, 102, 255"
+  mush-rgb-light-blue:   "0, 180, 255"
+  mush-rgb-cyan:         "0, 212, 255"    # couleur principale JARVIS
+  mush-rgb-teal:         "0, 190, 160"
+  mush-rgb-green:        "0, 255, 136"
+  mush-rgb-light-green:  "80, 220, 80"
+  mush-rgb-lime:         "170, 220, 40"
+  mush-rgb-yellow:       "255, 220, 40"
+  mush-rgb-amber:        "255, 170, 0"    # couleur solaire
+  mush-rgb-orange:       "255, 120, 0"
+  mush-rgb-deep-orange:  "255, 80, 30"
+  mush-rgb-brown:        "120, 80, 60"
+  mush-rgb-grey:         "80, 130, 160"
+  mush-rgb-blue-grey:    "60, 100, 120"
+  mush-rgb-black:        "2, 6, 12"
+  mush-rgb-white:        "180, 220, 240"
+  mush-rgb-disabled:     "30, 48, 64"
+
+  # États Mushroom
+  mush-rgb-state-active:      "0, 212, 255"
+  mush-rgb-state-inactive:    "30, 48, 64"
+  mush-rgb-state-unavailable: "30, 48, 64"
+
+  # Statuts Mushroom
+  mush-rgb-info:    "0, 212, 255"
+  mush-rgb-success: "0, 255, 136"
+  mush-rgb-warning: "255, 170, 0"
+  mush-rgb-danger:  "255, 51, 68"
+
+  # Texte des cartes Mushroom
+  mush-card-primary-color:        "#a0d8ef"
+  mush-card-secondary-color:      "#4a7890"
+  mush-card-primary-font-size:    "14px"
+  mush-card-secondary-font-size:  "12px"
+  mush-card-primary-font-weight:  "400"
+  mush-card-secondary-font-weight: "400"
+  mush-card-primary-line-height:  "1.5"
+  mush-card-secondary-line-height: "1.4"
+
+  # Contrôles Mushroom (boutons, sliders)
+  mush-control-height:        "36px"
+  mush-control-border-radius: "18px"
+  mush-control-button-ratio:  "0.75"
+
+  # Titre (title card)
+  mush-title-font-size:    "18px"
+  mush-title-font-weight:  "700"
+  mush-title-padding:      "12px 12px 0"
+  mush-subtitle-font-size: "12px"
+  mush-subtitle-font-weight: "400"
+
+  # Chips Mushroom
+  mush-chip-height:         "28px"
+  mush-chip-border-radius:  "14px"
+  mush-chip-font-size:      "10px"
+  mush-chip-font-weight:    "400"
+  mush-chip-padding:        "0 8px"
+  mush-chip-icon-size:      "14px"
+  mush-chip-border-width:   "0px"
+  mush-chip-background:     "rgba(0, 212, 255, 0.10)"
+  mush-chip-box-shadow:     "none"
+
+  # ╔══════════════════════════════════════════════════════════╗
+  # ║  MINI-GRAPH-CARD                                         ║
+  # ╚══════════════════════════════════════════════════════════╝
+
+  mcg-title-letter-spacing: "0.04em"
+
+  # ╔══════════════════════════════════════════════════════════╗
+  # ║  SECTIONS VIEW                                           ║
+  # ╚══════════════════════════════════════════════════════════╝
+
+  sections-view-column-gap: "16px"
+
+  # ╔══════════════════════════════════════════════════════════╗
+  # ║  LABELS / BADGES                                         ║
+  # ╚══════════════════════════════════════════════════════════╝
+
+  label-badge-background-color: "#060f1c"
+  label-badge-color:            "#00d4ff"
+  label-badge-border-color:     "rgba(0, 212, 255, 0.2)"
+  label-badge-red:    "#ff3344"
+  label-badge-blue:   "#0066ff"
+  label-badge-green:  "#00ff88"
+  label-badge-yellow: "#ffaa00"
+  label-badge-grey:   "#2e5060"
+
+  # ╔══════════════════════════════════════════════════════════╗
+  # ║  SCROLLBARS                                              ║
+  # ╚══════════════════════════════════════════════════════════╝
+
+  scrollbar-thumb-color: "rgba(0, 212, 255, 0.18)"

@@ -22,6 +22,7 @@ max_columns: 3
 title: ⚡ JARVIS ENERGY
 path: energie
 icon: mdi:shield-lightning
+theme: Iron Man JARVIS
 
 # Restreindre les utilisateurs autorisés
 visible:
