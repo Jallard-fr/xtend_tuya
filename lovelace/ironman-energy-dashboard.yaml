@@ -1,0 +1,216 @@
+# ══════════════════════════════════════════════════════════
+#  IRON MAN ENERGY DASHBOARD — JARVIS HUD Interface
+#  Pour Home Assistant Lovelace (type: sections)
+#
+#  INSTALLATION :
+#  1. Copier ironman-energy-card.js dans /config/www/
+#  2. Dans HA → Paramètres → Tableaux de bord → Ressources :
+#       URL  : /local/ironman-energy-card.js
+#       Type : Module JavaScript
+#  3. Coller ce YAML dans l'éditeur de tableau de bord (mode YAML)
+#
+#  Entités à adapter à votre installation :
+#   - sensor.0xa4c1386a0de5ceb2_power_b   → production solaire
+#   - sensor.import_edf                   → import depuis EDF
+#   - sensor.surproduction                → export vers EDF
+#   - sensor.ecu_215000046464_today_energy→ énergie produite aujourd'hui
+#   - input_boolean.autoclim              → état climatisation
+# ══════════════════════════════════════════════════════════
+
+type: sections
+max_columns: 3
+title: ⚡ JARVIS ENERGY
+path: energie
+icon: mdi:shield-lightning
+
+# Restreindre les utilisateurs autorisés
+visible:
+  - user: d70348fe8a2b4afea278cb4a4b2679af
+  - user: e93b520dbc1a4c1c8a5665971712bbc3
+  - user: d4f519230b094991a1e5d2d75f5b494b
+
+header:
+  card:
+    type: markdown
+    text_only: true
+    content: >-
+      <div style="
+        text-align:center;
+        font-family:'Share Tech Mono','Courier New',monospace;
+        padding:6px 0 2px;
+      ">
+        <span style="
+          color:#00d4ff;
+          font-size:11px;
+          letter-spacing:5px;
+          text-transform:uppercase;
+          text-shadow:0 0 14px rgba(0,212,255,0.8);
+          opacity:0.85;
+        ">SYSTÈME JARVIS — GESTION ÉNERGÉTIQUE v2.0</span>
+        <br>
+        <span style="
+          color:rgba(0,212,255,0.4);
+          font-size:9px;
+          letter-spacing:3px;
+        ">Bonjour {{ user }} — ACCÈS AUTORISÉ</span>
+      </div>
+
+sections:
+
+  # ────────────────────────────────────────────────────────
+  # SECTION 1 — FLUX D'ÉNERGIE (carte principale full-width)
+  # ────────────────────────────────────────────────────────
+  - type: grid
+    cards:
+      - type: custom:ironman-energy-card
+        solar_entity: sensor.0xa4c1386a0de5ceb2_power_b
+        grid_import_entity: sensor.import_edf
+        grid_export_entity: sensor.surproduction
+        clim_entity: input_boolean.autoclim
+        grid_options:
+          columns: 12
+          rows: auto
+
+  # ────────────────────────────────────────────────────────
+  # SECTION 2 — PRODUCTION SOLAIRE EN TEMPS RÉEL
+  # ────────────────────────────────────────────────────────
+  - type: grid
+    cards:
+      - type: heading
+        heading: "◈  ANALYSE DES FLUX"
+        heading_style: title
+        icon: mdi:chart-line
+
+      # Graphique historique multi-courbes
+      - type: custom:mini-graph-card
+        name: Historique électrique — 24h
+        hours_to_show: 24
+        points_per_hour: 4
+        line_width: 2
+        font_size: 85
+        animate: true
+        show:
+          extrema: true
+          state: true
+          graph: line
+          fill: fade
+          labels: false
+          icon: false
+          name: true
+        entities:
+          - entity: sensor.0xa4c1386a0de5ceb2_power_b
+            name: Production solaire
+            color: "#ff8800"
+          - entity: sensor.surproduction
+            name: Export réseau
+            color: "#00ff88"
+          - entity: sensor.import_edf
+            name: Import EDF
+            color: "#ff3333"
+        grid_options:
+          columns: 12
+          rows: auto
+
+      # Statistiques de la journée (tuiles)
+      - type: tile
+        entity: sensor.ecu_215000046464_today_energy
+        name: Production aujourd'hui
+        icon: mdi:solar-power-variant
+        color: amber
+        grid_options:
+          columns: 6
+          rows: 1
+
+      - type: tile
+        entity: sensor.0xa4c1386a0de5ceb2_power_b
+        name: Puissance solaire actuelle
+        icon: mdi:solar-panel-large
+        color: amber
+        grid_options:
+          columns: 6
+          rows: 1
+
+      - type: tile
+        entity: sensor.import_edf
+        name: Import EDF actuel
+        icon: mdi:transmission-tower
+        color: red
+        grid_options:
+          columns: 6
+          rows: 1
+
+      - type: tile
+        entity: sensor.surproduction
+        name: Export EDF actuel
+        icon: mdi:lightning-bolt-circle
+        color: green
+        grid_options:
+          columns: 6
+          rows: 1
+
+  # ────────────────────────────────────────────────────────
+  # SECTION 3 — CONTRÔLE SYSTÈMES
+  # ────────────────────────────────────────────────────────
+  - type: grid
+    cards:
+      - type: heading
+        heading: "◈  CONTRÔLE SYSTÈMES"
+        heading_style: title
+        icon: mdi:robot
+
+      - type: tile
+        entity: input_boolean.autoclim
+        name: Climatisation
+        icon: mdi:air-conditioner
+        color: cyan
+        grid_options:
+          columns: 6
+          rows: 1
+
+      - type: tile
+        entity: automation.auto_clim
+        name: Automatisation Clim
+        icon: mdi:thermostat-auto
+        color: blue
+        grid_options:
+          columns: 6
+          rows: 1
+
+  # ────────────────────────────────────────────────────────
+  # SECTION 4 — DÉTAIL SOLAIRE (solar-bar-card existant)
+  # ────────────────────────────────────────────────────────
+  - type: grid
+    cards:
+      - type: heading
+        heading: "◈  BILAN SOLAIRE DÉTAILLÉ"
+        heading_style: title
+        icon: mdi:sun-wireless
+
+      - type: custom:solar-bar-card
+        show_header: true
+        show_stats: true
+        show_legend: true
+        header_title: Solar Power
+        use_solcast: true
+        color_palette: classic-solar
+        custom_colors: {}
+        show_battery_flow: false
+        show_battery_indicator: false
+        decimal_places: 1
+        battery_soc_decimal_places: 1
+        stats_border_radius: 8
+        production_entity: sensor.0xa4c1386a0de5ceb2_power_b
+        inverter_size: 3.5
+        grid_power_entity: sensor.conso_edf
+        invert_grid_power: true
+        show_weather: true
+        power_unit: W
+        forecast_entity: sensor.power_production_now
+        weather_entity: weather.saint_paul_trois_chateaux
+        peak_forecast_entity: sensor.power_production_next_24hours
+        production_history_entity: sensor.ecu_215000046464_today_energy
+        grid_options:
+          columns: 12
+          rows: auto
+
+cards: []
